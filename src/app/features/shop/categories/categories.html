@@ -1,0 +1,9 @@
+<div class="category">
+  @for (category of categories(); track $index) {
+
+<app-category-card
+  [routerLink]="['/product', category.id]"
+  [category]="category"
+/>
+  }
+</div>

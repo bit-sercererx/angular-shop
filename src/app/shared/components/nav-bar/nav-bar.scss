@@ -1,0 +1,12 @@
+ul {
+  display: flex;
+  justify-content: center;
+  list-style: none;
+  padding: 0;
+}
+
+ul li {
+  margin: 0 5px;
+
+ cursor: pointer;
+}

@@ -1,0 +1,22 @@
+<div class="login">
+  <div class="hader">
+    <span>Join us today!</span>
+  </div>
+  <form (ngSubmit)="onSubmit()" [formGroup]="form">
+    <input type="text" placeholder="Enter your Name" formControlName="name" />
+     <div *ngIf="form.get('name')?.touched && form.get('name')?.invalid" class="error">
+    <span *ngIf="form.get('name')?.errors?.['required']">Name is required.</span>
+  </div>
+    <input type="email" placeholder="Enter Emaill" formControlName="email" />
+     <div *ngIf="form.get('email')?.touched && form.get('email')?.invalid" class="error">
+    <span *ngIf="form.get('email')?.errors?.['required']">Email is required.</span>
+    <span *ngIf="form.get('email')?.errors?.['email']">Enter a valid email.</span>
+  </div>
+    <input type="password" placeholder="Choose A Password" formControlName="password" />
+     <div *ngIf="form.get('password')?.touched && form.get('password')?.invalid" class="error">
+    <span *ngIf="form.get('password')?.errors?.['required']">Password is required.</span>
+  </div>
+<input type="submit" value="Login" [disabled]="loading" />
+    <span> Already a member? <a routerLink="/login">Login Here</a></span>
+  </form>
+</div>
